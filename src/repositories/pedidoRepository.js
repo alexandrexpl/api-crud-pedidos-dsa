@@ -6,10 +6,7 @@ async function salvar(pedidoData) {
         codigo: currentCodigo++,
         dataHora: new Date(),
         situacao: "aberto",
-        clienteCpf: pedidoData.clienteCpf,
-        clienteNome: pedidoData.clienteNome,
-        produtoNome: pedidoData.produtoNome,
-        produtoPreco: pedidoData.produtoPreco
+        ...pedidoData
     };
     pedidos.push(novoPedido);
     return novoPedido;
@@ -44,4 +41,6 @@ async function deletar(codigo) {
         return true;
     }
     return false;
-};
+}
+
+module.exports = { salvar, buscarTodos, buscarPorCodigo, atualizarSituacao, deletar };
